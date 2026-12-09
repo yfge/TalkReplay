@@ -261,6 +261,7 @@ export function printHelp(logger = console.log) {
     "  stop        Stop the service",
     "  restart     Restart the service",
     "  status      Show service status",
+    "  watch       Stream local Codex/Claude activity as JSON lines",
     "",
     "Options:",
     "  -p, --port <number>       Port to listen on (default 3000 or $PORT).",
@@ -324,6 +325,18 @@ export function runCli(
   },
 ) {
   const { env = process.env, log = console.log, exists = existsSync } = options;
+  if (argv[0] === "watch") {
+    if (argv.length === 2 && ["--help", "-h"].includes(argv[1])) {
+      printHelp(log);
+      return;
+    }
+    if (argv.length !== 1) {
+      throw new Error("The watch command accepts no options; set provider roots via environment variables.");
+    }
+    return import("./live-monitor.mjs").then(({ runLiveWatch }) =>
+      runLiveWatch({ env, log }),
+    );
+  }
   const parsed = parseCliArgs(argv, env);
 
   if (parsed.help) {

@@ -169,6 +169,13 @@ Goal: Introduce a backend service that aggregates shared directories from team m
 - [ ] Review `agents_chat` process to capture cross-team collaboration sessions.
 - [ ] Define Milestone 2 acceptance criteria and release plan.
 
+## Local Agent Activity Monitor (TalkPet foundation)
+
+- [x] Add an opt-in Codex/Claude JSONL tailer, lifecycle classification, and stdout event stream.
+- [ ] Validate native watcher behavior on macOS/Windows and current desktop transcript formats.
+- [ ] Add reliable runtime hooks for approval, cancellation, and Claude turn boundaries.
+- [ ] Integrate the desktop client, Cursor/Gemini/DSH adapters, and historical replay links.
+
 ## Cross-Milestone Continuous Tasks
 
 - [ ] Maintain detailed `agents_chat` logs per collaboration session and keep hooks up to date.
